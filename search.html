@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <title>Google Поиск</title>
+    <style>
+        body {
+            background-color: #202124;
+            color: #e8eaed;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .glv{
+            background-image: url(./5053309.jpg);
+            color: #e8eaed;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .search-bar {
+            background: #202124;
+            border: 1px solid #5f6368;
+        }
+        .search-bar:focus {
+            background: #202124;
+            border-color: #8ab4f8;
+        }
+        .nav-item {
+            color: #969ba1;
+            padding: 16px 12px 12px;
+            margin: 0 2px;
+            font-size: 14px;
+            position: relative;
+        }
+        .nav-item.active {
+            color: #8ab4f8;
+        }
+        .nav-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: #8ab4f8;
+        }
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+        }
+        .image-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            transition: transform 0.2s;
+        }
+        .image-item:hover {
+            transform: scale(1.02);
+        }
+        .video-item {
+            background: #303134;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        .section-title {
+            color: #e8eaed;
+            font-size: 20px;
+            font-weight: 400;
+            margin: 20px 0 16px;
+        }
+        .web-result {
+            padding: 16px 0;
+            border-bottom: 1px solid #3c4043;
+        }
+        .web-result:last-child {
+            border-bottom: none;
+
+        }
+
+        .snowflake {
+            color: #fff;
+            font-size: 1em;
+            font-family: Arial, sans-serif;
+            text-shadow: 0 0 5px #000;
+            position: fixed;
+            top: -10%;
+            z-index: 9999;
+            user-select: none;
+            cursor: default;
+            animation-name: snowflakes-fall, snowflakes-shake;
+            animation-duration: 10s, 3s;
+            animation-timing-function: linear, ease-in-out;
+            animation-iteration-count: infinite, infinite;
+            animation-play-state: running, running;
+        }
+
+        .santa-hat {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            top: 38px;
+            left: 8px;
+            z-index: 10;
+            transform: rotate(-15deg);
+        }
+
+    
+        @keyframes snowflakes-fall {
+            0% { top: -10%; }
+            100% { top: 100%; }
+        }
+
+        @keyframes snowflakes-shake {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(80px); }
+        }
+    </style>
+</head>
+<body>
+    <header class="sticky top-0 bg-[#202124] z-50">
+        <div class="snowflakes" aria-hidden="true">
+            <div class="snowflake">❅</div>
+            <div class="snowflake">❆</div>
+            <div class="snowflake">❅</div>
+            <div class="snowflake">❆</div>
+            <div class="snowflake">❅</div>
+            <div class="snowflake">❆</div>
+            <div class="snowflake">❅</div>
+            <div class="snowflake">❆</div>
+            <div class="snowflake">❅</div>
+            <div class="snowflake">❆</div>
+        </div>
+    <div class="glv flex items-center px-6">
+        <a href="index.html" class="mr-8">
+             <div class="mb-8 flex relative pt-[35px]">
+                <img class="santa-hat" src="./free-icon-santa-hat-6262264.png" alt="Santa Hat">
+                <h1 class="text-[1.7rem] text-blue-500 font-normal relative">G</h1>
+                <h1 class="text-[1.7rem] text-red-500 font-normal">o</h1>
+                <h1 class="text-[1.7rem] text-yellow-600 font-normal">o</h1>
+                <h1 class="text-[1.7rem] text-blue-500 font-normal">g</h1>
+                <h1 class="text-[1.7rem] text-green-600 font-normal">l</h1>
+                <h1 class="text-[1.7rem] text-red-500 font-normal">e</h1>
+            </div>
+        </a>
+        <div class="flex-grow max-w-[692px]">
+            <div class="relative">
+                <input type="text" id="searchInput" class="w-full px-4 py-3 rounded-full search-bar focus:outline-none" placeholder="Search Google">
+                <button id="searchButton" class="absolute right-4 top-1/2 transform -translate-y-1/2">
+                    <svg class="w-5 h-5 text-[#9aa0a6]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+    <nav class="tab flex border-b border-[#3c4043] pl-[145px]">
+        <a href="#all" class="nav-item active">All</a>
+        <a href="#images" class="nav-item">Images</a>
+        <a href="#videos" class="nav-item">Videos</a>
+        <a href="#" class="nav-item">News</a>
+        <a href="#" class="nav-item">Maps</a>
+    </nav>
+</header>
+
+    <main class="container mx-auto px-6 py-4 max-w-[1200px]">
+        <section id="all">
+            <div id="webResults"></div>
+        </section>
+
+        <section id="images">
+            <h2 class="section-title">Картинки</h2>
+            <div id="imageResults" class="image-grid"></div>
+        </section>
+
+        <section id="videos">
+            <h2 class="section-title">Видео</h2>
+            <div id="videoResults"></div>
+        </section>
+    </main>
+
+    <script>
+        const searchInput = document.getElementById('searchInput');
+        const searchButton = document.getElementById('searchButton');
+        const webResultsContainer = document.getElementById('webResults');
+        const imageResultsContainer = document.getElementById('imageResults');
+        const videoResultsContainer = document.getElementById('videoResults');
+
+        const API_KEY = '914c3460c628be68f9da2bd15fd544765f6400cb';
+
+        searchButton.addEventListener('click', performSearch);
+        searchInput.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                performSearch();
+            }
+        });
+
+        async function performSearch() {
+            const query = searchInput.value.trim();
+            if (!query) return;
+
+            try {
+                const [webResults, imageResults, videoResults] = await Promise.all([
+                    fetchResults(query, 'search'),
+                    fetchResults(query, 'images'),
+                    fetchResults(query, 'videos')
+                ]);
+
+                displayWebResults(webResults);
+                displayImageResults(imageResults);
+                displayVideoResults(videoResults);
+            } catch (error) {
+                console.error('Error fetching search results:', error);
+            }
+        }
+
+        async function fetchResults(query, type) {
+            const response = await axios.post('https://google.serper.dev/' + type, {
+                q: query,
+                gl: 'ru',
+                hl: 'ru',
+                num: type === 'search' ? 10 : 6
+            }, {
+                headers: {
+                    'X-API-KEY': API_KEY,
+                    'Content-Type': 'application/json'
+                }
+            });
+            return response.data;
+        }
+
+        function displayWebResults(results) {
+            webResultsContainer.innerHTML = '';
+            results.organic.forEach(result => {
+                const resultElement = document.createElement('div');
+                resultElement.className = 'web-result';
+                resultElement.innerHTML = `
+                    <div class="text-sm text-[#9aa0a6]">${result.link}</div>
+                    <h3 class="text-xl my-1"><a href="${result.link}" target="_blank" class="text-[#8ab4f8] hover:underline">${result.title}</a></h3>
+                    <p class="text-sm text-[#bdc1c6]">${result.snippet}</p>
+                `;
+                webResultsContainer.appendChild(resultElement);
+            });
+        }
+
+        function displayImageResults(results) {
+            imageResultsContainer.innerHTML = '';
+            results.images.forEach(image => {
+                const imageElement = document.createElement('div');
+                imageElement.className = 'image-item';
+                imageElement.innerHTML = `
+                    <a href="${image.link}" target="_blank" class="block">
+                        <img src="${image.imageUrl}" alt="${image.title}" class="w-full h-40 object-cover rounded-lg">
+                        <div class="mt-2">
+                            <p class="text-sm text-[#bdc1c6] truncate">${image.title}</p>
+                            <p class="text-xs text-[#9aa0a6] truncate">${image.source || ''}</p>
+                        </div>
+                    </a>
+                `;
+                imageResultsContainer.appendChild(imageElement);
+            });
+        }
+
+        function displayVideoResults(results) {
+            videoResultsContainer.innerHTML = '';
+            results.videos.forEach(video => {
+                const videoElement = document.createElement('div');
+                videoElement.className = 'video-item';
+                videoElement.innerHTML = `
+                    <a href="${video.link}" target="_blank" class="flex items-start p-3">
+                        <div class="relative w-40 h-24 flex-shrink-0 mr-4">
+                            <img src="${video.thumbnailUrl}" alt="${video.title}" class="w-full h-full object-cover rounded">
+                        </div>
+                        <div>
+                            <h3 class="text-[#8ab4f8] text-base font-medium mb-1">${video.title}</h3>
+                            <p class="text-[#9aa0a6] text-sm">${video.snippet || ''}</p>
+                        </div>
+                    </a>
+                `;
+                videoResultsContainer.appendChild(videoElement);
+            });
+        }
+
+        window.addEventListener('load', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const query = urlParams.get('q');
+            if (query) {
+                searchInput.value = query;
+                performSearch();
+            }
+        });
+
+        document.querySelectorAll('.nav-item').forEach(tab => {
+            tab.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.querySelectorAll('.nav-item').forEach(t => t.classList.remove('active'));
+                e.target.classList.add('active');
+                const targetId = e.target.getAttribute('href').substring(1);
+                document.querySelectorAll('main > section').forEach(section => {
+                    section.style.display = section.id === targetId ? 'block' : 'none';
+                });
+            });
+        });
+
+        document.querySelector('#images').style.display = 'none';
+        document.querySelector('#videos').style.display = 'none';
+    </script>
+
+<script>
+    function createSnowflake() {
+        const snowflake = document.createElement('div');
+        snowflake.classList.add('snowflake');
+        snowflake.style.left = Math.random() * window.innerWidth + 'px';
+        snowflake.style.animationDuration = Math.random() * 3 + 2 + 's';
+        snowflake.style.opacity = Math.random().toString();
+        snowflake.innerText = '❆';
+        document.body.appendChild(snowflake);
+
+        setTimeout(() => {
+            snowflake.remove();
+        }, 10000);
+    }
+
+    setInterval(createSnowflake, 200);
+</script>
+
+</body>
+</html>
+
